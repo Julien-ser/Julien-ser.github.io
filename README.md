@@ -1,0 +1,1 @@
+Bare-domain helper for https://julien-ser.github.io/ : redirects to the portfolio at https://julien-ser.github.io/JulienSerbanescu/ and serves robots.txt (sitemap pointer) and llms.txt at the domain root. The portfolio itself lives in Julien-ser/JulienSerbanescu.
