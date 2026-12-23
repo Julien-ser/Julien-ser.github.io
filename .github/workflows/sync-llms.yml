@@ -1,0 +1,22 @@
+# Keeps this repo's llms.txt identical to the portfolio's, so the portfolio is the only copy to edit.
+name: Sync llms.txt from portfolio
+on:
+  schedule:
+    - cron: "0 9 * * *"   # daily
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch portfolio llms.txt
+        run: curl -sf https://raw.githubusercontent.com/Julien-ser/JulienSerbanescu/main/llms.txt -o llms.txt
+      - name: Commit if changed
+        run: |
+          git diff --quiet llms.txt && { echo "Already in sync"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Sync llms.txt from portfolio"
+          git push
